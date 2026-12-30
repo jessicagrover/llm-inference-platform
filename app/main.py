@@ -1,15 +1,36 @@
 import time
 import httpx
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from app.inference import generate_response
+from app.inference import generate_response, MODEL_NAME
+
+from app.cache import (
+    create_cache_client,
+    build_cache_key,
+    get_cached_response,
+    cache_response
+)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    app.state.redis = create_cache_client()
+
+    try:
+        yield
+    finally:
+        await app.state.redis.aclose()
 
 
 app = FastAPI(
     title="AWS LLM Inference Platform",
-    version="0.1.0"
+    version="0.2.0",
+    lifespan=lifespan
 )
 
 
@@ -25,6 +46,7 @@ class InferenceResponse(BaseModel):
     response: str
     latency_ms: float
     provider: str
+    cache_hit: bool
 
 
 @app.get("/health")
@@ -37,21 +59,48 @@ async def generate(request: InferenceRequest):
 
     start_time = time.perf_counter()
 
-    try:
-        result = await generate_response(
-            request.prompt
-        )
+    cache_key = build_cache_key(
+        request.prompt,
+        MODEL_NAME
+    )
 
-    except httpx.TimeoutException:
-        raise HTTPException(
-            status_code=504,
-            detail="Inference request timed out"
-        )
+    # Check Redis first
+    result = await get_cached_response(
+        app.state.redis,
+        cache_key
+    )
 
-    except httpx.HTTPError:
-        raise HTTPException(
-            status_code=502,
-            detail="Inference provider unavailable"
+    cache_hit = result is not None
+
+    # If unavailable in Redis, call the LLM
+    if not cache_hit:
+
+        try:
+            result = await generate_response(
+                request.prompt
+            )
+
+        except httpx.TimeoutException:
+            raise HTTPException(
+                status_code=504,
+                detail="Inference request timed out"
+            )
+
+        except httpx.HTTPError:
+            raise HTTPException(
+                status_code=502,
+                detail="Inference provider unavailable"
+            )
+
+        # Store successful inference response
+        await cache_response(
+            app.state.redis,
+            cache_key,
+            {
+                "model": result["model"],
+                "response": result["response"],
+                "provider": result["provider"]
+            }
         )
 
     latency = (
@@ -62,5 +111,6 @@ async def generate(request: InferenceRequest):
         model=result["model"],
         response=result["response"],
         latency_ms=round(latency, 2),
-        provider="ollama"
+        provider=result["provider"],
+        cache_hit=cache_hit
     )

@@ -9,7 +9,10 @@ services:
 
     environment:
       OLLAMA_URL: "http://ollama:11434"
+      FALLBACK_OLLAMA_URL: "http://ollama-fallback:11434"
       MODEL_NAME: "qwen3:1.7b"
+      REDIS_URL: "redis://redis:6379/0"
+      CACHE_TTL_SECONDS: "300"
 
     depends_on:
       ollama:
@@ -31,5 +34,24 @@ services:
 
     restart: unless-stopped
 
+  ollama-fallback:
+    image: ollama/ollama:latest
+
+    volumes:
+      - ollama_fallback_data:/root/.ollama
+
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
 volumes:
   ollama_data:
+  ollama_fallback_data:
