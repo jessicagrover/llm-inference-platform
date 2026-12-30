@@ -1,0 +1,47 @@
+name: LLM Inference Platform CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+
+    runs-on: ubuntu-24.04
+
+    timeout-minutes: 15
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Verify Docker
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Validate Docker Compose
+        run: docker compose config --quiet
+
+      - name: Build API Docker image
+        run: docker compose build api
+
+      - name: Run automated tests
+        run: |
+          docker compose run --rm --no-deps \
+            -v "$PWD/tests:/tests:ro" \
+            --entrypoint python \
+            api -m unittest discover -s /tests -v

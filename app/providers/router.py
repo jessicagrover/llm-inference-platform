@@ -2,6 +2,11 @@ import logging
 import httpx
 
 from app.providers.base import Provider
+from app.metrics import (
+    PROVIDER_ATTEMPTS,
+    PROVIDER_FAILURES,
+    FALLBACK_ATTEMPTS
+)
 
 
 logger = logging.getLogger(__name__)
@@ -20,10 +25,21 @@ class ProviderRouter:
 
         for index, provider in enumerate(self.providers):
 
+            PROVIDER_ATTEMPTS.labels(
+                provider=provider.name
+            ).inc()
+
+            if index > 0:
+                FALLBACK_ATTEMPTS.inc()
+
             try:
                 return await provider.generate(prompt)
 
             except httpx.TransportError:
+
+                PROVIDER_FAILURES.labels(
+                    provider=provider.name
+                ).inc()
 
                 logger.warning(
                     "Provider %s unavailable",
@@ -34,6 +50,10 @@ class ProviderRouter:
                     raise
 
             except httpx.HTTPStatusError as exc:
+
+                PROVIDER_FAILURES.labels(
+                    provider=provider.name
+                ).inc()
 
                 status = exc.response.status_code
 

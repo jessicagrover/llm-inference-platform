@@ -52,6 +52,31 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
 
+  prometheus:
+    image: prom/prometheus:latest
+
+    ports:
+      - "127.0.0.1:9090:9090"
+
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+    restart: unless-stopped
+
 volumes:
   ollama_data:
   ollama_fallback_data:
+  prometheus_data:
+  grafana_data:

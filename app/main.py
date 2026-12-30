@@ -3,8 +3,12 @@ import httpx
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, Field
+from prometheus_client import (
+    generate_latest,
+    CONTENT_TYPE_LATEST
+)
 
 from app.inference import generate_response, MODEL_NAME
 
@@ -13,6 +17,13 @@ from app.cache import (
     build_cache_key,
     get_cached_response,
     cache_response
+)
+
+from app.metrics import (
+    REQUEST_COUNT,
+    REQUEST_DURATION,
+    CACHE_REQUESTS,
+    IN_FLIGHT_REQUESTS
 )
 
 
@@ -32,6 +43,34 @@ app = FastAPI(
     version="0.2.0",
     lifespan=lifespan
 )
+
+
+@app.middleware("http")
+async def monitor_requests(request: Request, call_next):
+
+    if request.url.path != "/generate":
+        return await call_next(request)
+
+    start_time = time.perf_counter()
+    status = "500"
+
+    IN_FLIGHT_REQUESTS.inc()
+
+    try:
+        response = await call_next(request)
+
+        status = str(response.status_code)
+
+        return response
+
+    finally:
+        duration = time.perf_counter() - start_time
+
+        REQUEST_COUNT.labels(status=status).inc()
+
+        REQUEST_DURATION.observe(duration)
+
+        IN_FLIGHT_REQUESTS.dec()
 
 
 class InferenceRequest(BaseModel):
@@ -54,6 +93,17 @@ async def health():
     return {"status": "healthy"}
 
 
+@app.get("/metrics")
+async def metrics():
+
+    return Response(
+        content=generate_latest(),
+        headers={
+            "Content-Type": CONTENT_TYPE_LATEST
+        }
+    )
+
+
 @app.post("/generate", response_model=InferenceResponse)
 async def generate(request: InferenceRequest):
 
@@ -71,6 +121,10 @@ async def generate(request: InferenceRequest):
     )
 
     cache_hit = result is not None
+
+    CACHE_REQUESTS.labels(
+        result="hit" if cache_hit else "miss"
+    ).inc()
 
     # If unavailable in Redis, call the LLM
     if not cache_hit:
