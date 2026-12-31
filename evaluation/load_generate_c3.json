@@ -1,0 +1,17 @@
+{
+  "endpoint": "/generate",
+  "cache_mode": "uncached",
+  "requests": 12,
+  "concurrency": 3,
+  "successful": 12,
+  "failed": 0,
+  "error_rate_percent": 0.0,
+  "total_time_seconds": 10.22,
+  "successful_requests_per_second": 1.17,
+  "average_latency_ms": 2327.04,
+  "p50_latency_ms": 2311.49,
+  "p95_latency_ms": 2956.94,
+  "cache_hits": 0,
+  "cache_hit_rate_percent": 0.0,
+  "errors": {}
+}

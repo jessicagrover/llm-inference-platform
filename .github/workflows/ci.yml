@@ -36,8 +36,13 @@ jobs:
       - name: Validate Docker Compose
         run: docker compose config --quiet
 
-      - name: Build API Docker image
-        run: docker compose build api
+      - name: Build API and reranker Docker images
+        run: docker compose build api reranker
+
+      - name: Validate deployment and benchmark scripts
+        run: |
+          bash -n scripts/start_sglang.sh
+          python3 -m compileall -q scripts
 
       - name: Run automated tests
         run: |

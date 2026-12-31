@@ -4,6 +4,7 @@ from uuid import uuid4
 from app.rag.documents import extract_pages, chunk_text
 from app.rag.embeddings import embed_texts
 from app.rag.vector_store import store_chunks, search_chunks
+from app.rag.reranker import rerank_chunks
 
 
 async def ingest_document(filename: str, content: bytes):
@@ -46,7 +47,9 @@ async def ingest_document(filename: str, content: bytes):
 async def retrieve_context(
     question: str,
     top_k: int = 3,
-    document_id: str | None = None
+    document_id: str | None = None,
+    use_reranker: bool = True,
+    min_score: float | None = None
 ):
 
     embeddings = await embed_texts(
@@ -54,8 +57,30 @@ async def retrieve_context(
         is_query=True
     )
 
-    return await search_chunks(
+    candidate_count = (
+        max(10, top_k)
+        if use_reranker
+        else top_k
+    )
+
+    chunks = await search_chunks(
         query_vector=embeddings[0],
-        top_k=top_k,
+        top_k=candidate_count,
         document_id=document_id
     )
+
+    if min_score is not None:
+
+        chunks = [
+            chunk for chunk in chunks
+            if chunk["score"] >= min_score
+        ]
+
+    if use_reranker:
+
+        chunks = await rerank_chunks(
+            question,
+            chunks
+        )
+
+    return chunks[:top_k]

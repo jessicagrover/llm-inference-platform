@@ -28,14 +28,27 @@ def create_cache_client():
     )
 
 
-def build_cache_key(prompt: str, model: str) -> str:
+def build_cache_key(
+    prompt: str,
+    model: str,
+    response_schema: dict | None = None
+) -> str:
 
-    data = json.dumps({
+    payload = {
         "prompt": prompt,
         "model": model,
         "provider": "ollama",
         "think": False
-    }, sort_keys=True)
+    }
+
+    if response_schema is not None:
+
+        payload["response_schema"] = response_schema
+
+    data = json.dumps(
+        payload,
+        sort_keys=True
+    )
 
     hashed_key = hashlib.sha256(
         data.encode()

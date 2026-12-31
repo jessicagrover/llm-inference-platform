@@ -8,7 +8,12 @@ class OllamaProvider:
         self.url = url
         self.model = model
 
-    async def generate(self, prompt: str) -> dict:
+    async def generate(
+        self,
+        prompt: str,
+        *,
+        response_schema: dict | None = None
+    ) -> dict:
 
         payload = {
             "model": self.model,
@@ -16,6 +21,14 @@ class OllamaProvider:
             "stream": False,
             "think": False
         }
+
+        if response_schema is not None:
+
+            payload["format"] = response_schema
+
+            payload["options"] = {
+                "temperature": 0
+            }
 
         timeout = httpx.Timeout(
             60.0,

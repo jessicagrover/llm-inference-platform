@@ -1,0 +1,18 @@
+{
+  "endpoint": "/rag/query",
+  "cache_mode": "uncached",
+  "requests": 12,
+  "concurrency": 3,
+  "successful": 12,
+  "failed": 0,
+  "error_rate_percent": 0.0,
+  "total_time_seconds": 28.81,
+  "successful_requests_per_second": 0.42,
+  "average_latency_ms": 6994.9,
+  "p50_latency_ms": 7328.99,
+  "p95_latency_ms": 9234.29,
+  "cache_hits": 0,
+  "cache_hit_rate_percent": 0.0,
+  "errors": {},
+  "supported_answers": 12
+}

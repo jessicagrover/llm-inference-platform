@@ -1,6 +1,8 @@
 import logging
 import httpx
 
+from collections.abc import Callable
+
 from app.providers.base import Provider
 from app.metrics import (
     PROVIDER_ATTEMPTS,
@@ -21,7 +23,13 @@ class ProviderRouter:
 
         self.providers = providers
 
-    async def generate(self, prompt: str) -> dict:
+    async def generate(
+        self,
+        prompt: str,
+        *,
+        response_schema: dict | None = None,
+        response_validator: Callable[[str], object] | None = None
+    ) -> dict:
 
         for index, provider in enumerate(self.providers):
 
@@ -33,7 +41,31 @@ class ProviderRouter:
                 FALLBACK_ATTEMPTS.inc()
 
             try:
-                return await provider.generate(prompt)
+                if response_schema is None:
+
+                    result = await provider.generate(prompt)
+
+                else:
+
+                    result = await provider.generate(
+                        prompt,
+                        response_schema=response_schema
+                    )
+
+                if response_validator is not None:
+
+                    try:
+                        response_validator(
+                            result["response"]
+                        )
+
+                    except (ValueError, TypeError, KeyError) as exc:
+
+                        raise httpx.RemoteProtocolError(
+                            "Invalid structured provider response"
+                        ) from exc
+
+                return result
 
             except httpx.TransportError:
 

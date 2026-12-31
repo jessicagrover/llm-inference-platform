@@ -1,0 +1,512 @@
+[
+  {
+    "reranking": false,
+    "document_id": "24676991-f8b8-4e1c-bfcb-18f6aa3c28e4",
+    "questions": 11,
+    "recall_at_3": 1.0,
+    "mrr_at_3": 1.0,
+    "answer_keyword_match_rate": 0.875,
+    "citation_evidence_recall": 0.875,
+    "abstention_accuracy": 1,
+    "average_latency_ms": 1983.3264,
+    "cache_hits": 0,
+    "details": [
+      {
+        "id": "q1",
+        "question": "How long are previously generated answers cached?",
+        "answer": "Previously generated answers are cached for 300 seconds. [1]",
+        "retrieved_chunks": [
+          0,
+          2,
+          3
+        ],
+        "expected_chunks": [
+          0
+        ],
+        "cited_chunks": [
+          0
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 2160.59
+      },
+      {
+        "id": "q2",
+        "question": "How many dimensions does each document vector have?",
+        "answer": "Each document vector has 768 dimensions. [1]",
+        "retrieved_chunks": [
+          4,
+          5,
+          6
+        ],
+        "expected_chunks": [
+          4
+        ],
+        "cited_chunks": [
+          4
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 1544.82
+      },
+      {
+        "id": "q3",
+        "question": "What is the largest supported document upload?",
+        "answer": "Insufficient information in the document.",
+        "retrieved_chunks": [
+          5,
+          4,
+          1
+        ],
+        "expected_chunks": [
+          5
+        ],
+        "cited_chunks": [],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": false,
+        "citation_recall": 0.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 1472.73
+      },
+      {
+        "id": "q4",
+        "question": "How frequently are monitoring metrics collected?",
+        "answer": "Monitoring metrics are collected every 15 seconds by Prometheus. [1]",
+        "retrieved_chunks": [
+          7,
+          3,
+          0
+        ],
+        "expected_chunks": [
+          7
+        ],
+        "cited_chunks": [
+          7
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 1543.65
+      },
+      {
+        "id": "q5",
+        "question": "Which security scanner checks container images?",
+        "answer": "Trivy [1]",
+        "retrieved_chunks": [
+          9,
+          7,
+          6
+        ],
+        "expected_chunks": [
+          9
+        ],
+        "cited_chunks": [
+          9
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 1156.28
+      },
+      {
+        "id": "q6",
+        "question": "What are the connection and model generation timeouts?",
+        "answer": "The connection timeout for the inference gateway is 2 seconds, and the model generation timeout is 60 seconds. [1] [2]",
+        "retrieved_chunks": [
+          2,
+          1,
+          3
+        ],
+        "expected_chunks": [
+          1,
+          2
+        ],
+        "cited_chunks": [
+          1,
+          2
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 2871.51
+      },
+      {
+        "id": "q7",
+        "question": "Which HTTP status triggers fallback when rate limited?",
+        "answer": "The HTTP status 429 triggers fallback when rate limited. The provider router attempts another inference backend after receiving HTTP status 429. [1]",
+        "retrieved_chunks": [
+          10,
+          0,
+          3
+        ],
+        "expected_chunks": [
+          10
+        ],
+        "cited_chunks": [
+          10
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 4075.98
+      },
+      {
+        "id": "q8",
+        "question": "What is the maximum GPU memory available?",
+        "answer": "The maximum GPU memory available is 24 GB. [1]",
+        "retrieved_chunks": [
+          6,
+          5,
+          1
+        ],
+        "expected_chunks": [
+          6
+        ],
+        "cited_chunks": [
+          6
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 2175.14
+      },
+      {
+        "id": "q9",
+        "question": "What is the database password?",
+        "answer": "Insufficient information in the document.",
+        "retrieved_chunks": [
+          11,
+          4,
+          5
+        ],
+        "expected_chunks": [],
+        "cited_chunks": [],
+        "recall_at_3": null,
+        "reciprocal_rank": null,
+        "keyword_match": null,
+        "citation_recall": null,
+        "correct_abstention": true,
+        "cache_hit": false,
+        "latency_ms": 2016.13
+      },
+      {
+        "id": "q10",
+        "question": "How much does the GPU instance cost per hour?",
+        "answer": "Insufficient information in the document.",
+        "retrieved_chunks": [
+          6,
+          7,
+          1
+        ],
+        "expected_chunks": [],
+        "cited_chunks": [],
+        "recall_at_3": null,
+        "reciprocal_rank": null,
+        "keyword_match": null,
+        "citation_recall": null,
+        "correct_abstention": true,
+        "cache_hit": false,
+        "latency_ms": 1460.41
+      },
+      {
+        "id": "q11",
+        "question": "What is the capital of Japan?",
+        "answer": "Insufficient information in the document.",
+        "retrieved_chunks": [
+          8,
+          4,
+          5
+        ],
+        "expected_chunks": [],
+        "cited_chunks": [],
+        "recall_at_3": null,
+        "reciprocal_rank": null,
+        "keyword_match": null,
+        "citation_recall": null,
+        "correct_abstention": true,
+        "cache_hit": false,
+        "latency_ms": 1339.35
+      }
+    ]
+  },
+  {
+    "reranking": true,
+    "document_id": "8405bf73-ab09-49fb-88a9-8033c5e1f91f",
+    "questions": 11,
+    "recall_at_3": 1.0,
+    "mrr_at_3": 1.0,
+    "answer_keyword_match_rate": 0.875,
+    "citation_evidence_recall": 0.875,
+    "abstention_accuracy": 1,
+    "average_latency_ms": 1766.6964,
+    "cache_hits": 0,
+    "details": [
+      {
+        "id": "q1",
+        "question": "How long are previously generated answers cached?",
+        "answer": "Previously generated answers are cached for 300 seconds. [1]",
+        "retrieved_chunks": [
+          0,
+          11,
+          2
+        ],
+        "expected_chunks": [
+          0
+        ],
+        "cited_chunks": [
+          0
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 1856.51
+      },
+      {
+        "id": "q2",
+        "question": "How many dimensions does each document vector have?",
+        "answer": "Each document vector has 768 dimensions. [1]",
+        "retrieved_chunks": [
+          4,
+          5,
+          7
+        ],
+        "expected_chunks": [
+          4
+        ],
+        "cited_chunks": [
+          4
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 1801.68
+      },
+      {
+        "id": "q3",
+        "question": "What is the largest supported document upload?",
+        "answer": "Insufficient information in the document.",
+        "retrieved_chunks": [
+          5,
+          4,
+          1
+        ],
+        "expected_chunks": [
+          5
+        ],
+        "cited_chunks": [],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": false,
+        "citation_recall": 0.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 1561.24
+      },
+      {
+        "id": "q4",
+        "question": "How frequently are monitoring metrics collected?",
+        "answer": "Monitoring metrics are collected every 15 seconds by Prometheus. [1]",
+        "retrieved_chunks": [
+          7,
+          11,
+          3
+        ],
+        "expected_chunks": [
+          7
+        ],
+        "cited_chunks": [
+          7
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 1602.26
+      },
+      {
+        "id": "q5",
+        "question": "Which security scanner checks container images?",
+        "answer": "Trivy is the security scanner that checks container images. [1]",
+        "retrieved_chunks": [
+          9,
+          7,
+          4
+        ],
+        "expected_chunks": [
+          9
+        ],
+        "cited_chunks": [
+          9
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 1692.49
+      },
+      {
+        "id": "q6",
+        "question": "What are the connection and model generation timeouts?",
+        "answer": "The connection timeout for the inference gateway is 2 seconds, and the model generation timeout is 60 seconds. [1] [2]",
+        "retrieved_chunks": [
+          2,
+          1,
+          3
+        ],
+        "expected_chunks": [
+          1,
+          2
+        ],
+        "cited_chunks": [
+          1,
+          2
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 2250.11
+      },
+      {
+        "id": "q7",
+        "question": "Which HTTP status triggers fallback when rate limited?",
+        "answer": "The HTTP status 429 triggers fallback when rate limited. The provider router attempts another inference backend after receiving HTTP status 429. [1]",
+        "retrieved_chunks": [
+          10,
+          11,
+          3
+        ],
+        "expected_chunks": [
+          10
+        ],
+        "cited_chunks": [
+          10
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 2246.36
+      },
+      {
+        "id": "q8",
+        "question": "What is the maximum GPU memory available?",
+        "answer": "The maximum GPU memory available is 24 GB. [1]",
+        "retrieved_chunks": [
+          6,
+          5,
+          1
+        ],
+        "expected_chunks": [
+          6
+        ],
+        "cited_chunks": [
+          6
+        ],
+        "recall_at_3": 1.0,
+        "reciprocal_rank": 1.0,
+        "keyword_match": true,
+        "citation_recall": 1.0,
+        "correct_abstention": null,
+        "cache_hit": false,
+        "latency_ms": 1470.9
+      },
+      {
+        "id": "q9",
+        "question": "What is the database password?",
+        "answer": "Insufficient information in the document.",
+        "retrieved_chunks": [
+          10,
+          11,
+          3
+        ],
+        "expected_chunks": [],
+        "cited_chunks": [],
+        "recall_at_3": null,
+        "reciprocal_rank": null,
+        "keyword_match": null,
+        "citation_recall": null,
+        "correct_abstention": true,
+        "cache_hit": false,
+        "latency_ms": 1629.95
+      },
+      {
+        "id": "q10",
+        "question": "How much does the GPU instance cost per hour?",
+        "answer": "Insufficient information in the document.",
+        "retrieved_chunks": [
+          6,
+          1,
+          3
+        ],
+        "expected_chunks": [],
+        "cited_chunks": [],
+        "recall_at_3": null,
+        "reciprocal_rank": null,
+        "keyword_match": null,
+        "citation_recall": null,
+        "correct_abstention": true,
+        "cache_hit": false,
+        "latency_ms": 1695.16
+      },
+      {
+        "id": "q11",
+        "question": "What is the capital of Japan?",
+        "answer": "Insufficient information in the document.",
+        "retrieved_chunks": [
+          1,
+          3,
+          2
+        ],
+        "expected_chunks": [],
+        "cited_chunks": [],
+        "recall_at_3": null,
+        "reciprocal_rank": null,
+        "keyword_match": null,
+        "citation_recall": null,
+        "correct_abstention": true,
+        "cache_hit": false,
+        "latency_ms": 1627.0
+      }
+    ]
+  }
+]

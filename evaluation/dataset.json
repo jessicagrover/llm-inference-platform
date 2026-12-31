@@ -1,0 +1,84 @@
+{
+    "passages": [
+      "Redis caches generated LLM responses for 300 seconds. Expired responses are automatically removed.",
+      "The inference gateway allows a maximum connection establishment time of 2 seconds.",
+      "The language model generation timeout is 60 seconds. Requests exceeding this limit are terminated.",
+      "The reranking service has a request timeout of 10 seconds. If it fails, semantic retrieval remains available.",
+      "Qdrant stores document embeddings with 768 dimensions using cosine similarity.",
+      "The document upload endpoint accepts PDF, TXT and Markdown files with a maximum size of 5 MB.",
+      "The GPU inference worker has 24 GB of NVIDIA device memory.",
+      "Prometheus collects application metrics every 15 seconds for operational monitoring.",
+      "The FastAPI health endpoint is available at /health and confirms that the API is responding.",
+      "The continuous integration pipeline uses Trivy to scan container images for vulnerabilities.",
+      "The provider router attempts another inference backend after receiving HTTP status 429.",
+      "Application logs are retained for 7 days before automatic deletion."
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "How long are previously generated answers cached?",
+        "relevant_chunks": [0],
+        "expected_terms": ["300"]
+      },
+      {
+        "id": "q2",
+        "question": "How many dimensions does each document vector have?",
+        "relevant_chunks": [4],
+        "expected_terms": ["768"]
+      },
+      {
+        "id": "q3",
+        "question": "What is the largest supported document upload?",
+        "relevant_chunks": [5],
+        "expected_terms": ["5"]
+      },
+      {
+        "id": "q4",
+        "question": "How frequently are monitoring metrics collected?",
+        "relevant_chunks": [7],
+        "expected_terms": ["15"]
+      },
+      {
+        "id": "q5",
+        "question": "Which security scanner checks container images?",
+        "relevant_chunks": [9],
+        "expected_terms": ["Trivy"]
+      },
+      {
+        "id": "q6",
+        "question": "What are the connection and model generation timeouts?",
+        "relevant_chunks": [1, 2],
+        "expected_terms": ["2", "60"]
+      },
+      {
+        "id": "q7",
+        "question": "Which HTTP status triggers fallback when rate limited?",
+        "relevant_chunks": [10],
+        "expected_terms": ["429"]
+      },
+      {
+        "id": "q8",
+        "question": "What is the maximum GPU memory available?",
+        "relevant_chunks": [6],
+        "expected_terms": ["24"]
+      },
+      {
+        "id": "q9",
+        "question": "What is the database password?",
+        "relevant_chunks": [],
+        "expected_terms": []
+      },
+      {
+        "id": "q10",
+        "question": "How much does the GPU instance cost per hour?",
+        "relevant_chunks": [],
+        "expected_terms": []
+      },
+      {
+        "id": "q11",
+        "question": "What is the capital of Japan?",
+        "relevant_chunks": [],
+        "expected_terms": []
+      }
+    ]
+  }

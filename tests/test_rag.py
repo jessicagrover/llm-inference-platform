@@ -1,68 +1,93 @@
-import asyncio
+import unittest
+
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 from uuid import uuid4
 
 from app.rag.documents import chunk_text, extract_pages
 from app.rag.routes import SearchRequest, rag_query
 
 
-def test_text_extraction():
-    pages = extract_pages(
-        "sample.txt",
-        b"Kubernetes manages containers."
-    )
+class TestDocumentProcessing(unittest.TestCase):
 
-    assert pages == [
-        (1, "Kubernetes manages containers.")
-    ]
+    def test_text_extraction(self):
+
+        pages = extract_pages(
+            "sample.txt",
+            b"Kubernetes manages containers."
+        )
+
+        self.assertEqual(
+            pages,
+            [(1, "Kubernetes manages containers.")]
+        )
+
+    def test_chunk_overlap(self):
+
+        chunks = chunk_text(
+            "one two three four five",
+            chunk_size=3,
+            overlap=1
+        )
+
+        self.assertEqual(
+            chunks,
+            [
+                "one two three",
+                "three four five"
+            ]
+        )
+
+    def test_empty_document(self):
+
+        self.assertEqual(chunk_text(""), [])
 
 
-def test_chunk_overlap():
-    chunks = chunk_text(
-        "one two three four five",
-        chunk_size=3,
-        overlap=1
-    )
+class TestRAG(unittest.IsolatedAsyncioTestCase):
 
-    assert chunks == [
-        "one two three",
-        "three four five"
-    ]
+    async def test_rag_without_relevant_context(self):
 
+        retrieval = AsyncMock(return_value=[])
 
-def test_empty_document():
-    assert chunk_text("") == []
+        generator = AsyncMock()
 
-
-def test_rag_without_relevant_context(monkeypatch):
-    retrieval = AsyncMock(return_value=[])
-    generator = AsyncMock()
-
-    monkeypatch.setattr(
-        "app.rag.routes.retrieve_context",
-        retrieval
-    )
-
-    request = SimpleNamespace(
-        app=SimpleNamespace(
-            state=SimpleNamespace(
-                generate_with_cache=generator
+        request = SimpleNamespace(
+            app=SimpleNamespace(
+                state=SimpleNamespace(
+                    generate_with_cache=generator
+                )
             )
         )
-    )
 
-    payload = SearchRequest(
-        question="What is the capital of Japan?",
-        document_id=uuid4()
-    )
+        payload = SearchRequest(
+            question="What is the capital of Japan?",
+            document_id=uuid4()
+        )
 
-    result = asyncio.run(
-        rag_query(payload, request)
-    )
+        with patch(
+            "app.rag.routes.retrieve_context",
+            new=retrieval
+        ):
 
-    assert result["answer"] == (
-        "Insufficient information in the document."
-    )
+            result = await rag_query(
+                payload,
+                request
+            )
 
-    generator.assert_not_awaited()
+        self.assertEqual(
+            result["answer"],
+            "Insufficient information in the document."
+        )
+
+        self.assertFalse(result["supported"])
+
+        self.assertEqual(
+            result["citation_ids"],
+            []
+        )
+
+        generator.assert_not_awaited()
+
+
+if __name__ == "__main__":
+    unittest.main()
