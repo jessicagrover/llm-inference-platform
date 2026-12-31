@@ -13,6 +13,9 @@ services:
       MODEL_NAME: "qwen3:1.7b"
       REDIS_URL: "redis://redis:6379/0"
       CACHE_TTL_SECONDS: "300"
+      OLLAMA_EMBEDDINGS_URL: "http://ollama:11434"
+      EMBEDDING_MODEL: "nomic-embed-text:v1.5"
+      QDRANT_URL: "http://qdrant:6333"
 
     depends_on:
       ollama:
@@ -75,8 +78,17 @@ services:
 
     restart: unless-stopped
 
+  qdrant:
+    image: qdrant/qdrant:v1.15.5
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
 volumes:
   ollama_data:
   ollama_fallback_data:
   prometheus_data:
   grafana_data:
+  qdrant_data:

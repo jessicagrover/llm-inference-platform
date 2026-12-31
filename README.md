@@ -17,3 +17,33 @@ All requests completed successfully.
 
 These results represent an initial local concurrency
 test, not a sustained load benchmark.
+
+## Retrieval-Augmented Generation (RAG)
+
+- PDF, TXT and Markdown document ingestion
+- Overlapping text chunking
+- Nomic 768-dimensional embeddings via Ollama
+- Qdrant vector storage and cosine similarity search
+- Document-scoped semantic retrieval
+- Context-grounded answer generation
+- Source references with page and chunk metadata
+- Redis response caching
+- Integration with existing LLM provider fallback
+
+### API Endpoints
+
+POST /documents/upload
+POST /rag/search
+POST /rag/query
+
+### Initial Performance Results
+
+| Metric | Result |
+|---|---:|
+| Uncached RAG latency | 5319.56 ms |
+| Cached RAG latency | 217.94 ms |
+| Observed latency reduction | 95.9% |
+| Observed speedup | 24.4x |
+
+These results represent an initial local experiment,
+not a comprehensive production benchmark.

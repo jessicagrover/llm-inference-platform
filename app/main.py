@@ -26,6 +26,8 @@ from app.metrics import (
     IN_FLIGHT_REQUESTS
 )
 
+from app.rag.routes import router as rag_router
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -43,6 +45,8 @@ app = FastAPI(
     version="0.2.0",
     lifespan=lifespan
 )
+
+app.include_router(rag_router)
 
 
 @app.middleware("http")
@@ -104,19 +108,24 @@ async def metrics():
     )
 
 
-@app.post("/generate", response_model=InferenceResponse)
-async def generate(request: InferenceRequest):
+async def generate_with_cache(
+    prompt: str,
+    redis_client,
+    cache_namespace: str | None = None
+) -> InferenceResponse:
 
     start_time = time.perf_counter()
 
     cache_key = build_cache_key(
-        request.prompt,
+        prompt,
         MODEL_NAME
     )
 
-    # Check Redis first
+    if cache_namespace:
+        cache_key = f"{cache_namespace}:{cache_key}"
+
     result = await get_cached_response(
-        app.state.redis,
+        redis_client,
         cache_key
     )
 
@@ -126,13 +135,10 @@ async def generate(request: InferenceRequest):
         result="hit" if cache_hit else "miss"
     ).inc()
 
-    # If unavailable in Redis, call the LLM
     if not cache_hit:
 
         try:
-            result = await generate_response(
-                request.prompt
-            )
+            result = await generate_response(prompt)
 
         except httpx.TimeoutException:
             raise HTTPException(
@@ -146,9 +152,8 @@ async def generate(request: InferenceRequest):
                 detail="Inference provider unavailable"
             )
 
-        # Store successful inference response
         await cache_response(
-            app.state.redis,
+            redis_client,
             cache_key,
             {
                 "model": result["model"],
@@ -167,4 +172,16 @@ async def generate(request: InferenceRequest):
         latency_ms=round(latency, 2),
         provider=result["provider"],
         cache_hit=cache_hit
+    )
+
+
+app.state.generate_with_cache = generate_with_cache
+
+
+@app.post("/generate", response_model=InferenceResponse)
+async def generate(request: InferenceRequest):
+
+    return await generate_with_cache(
+        request.prompt,
+        app.state.redis
     )

@@ -17,3 +17,6 @@ typing_extensions==4.16.0
 uvicorn==0.58.0
 redis==8.1.0
 prometheus-client
+pypdf
+python-multipart
+qdrant-client>=1.15,<1.16
